@@ -1685,7 +1685,7 @@ class AsyncGroup:
 
 
 @dataclass(frozen=True)
-class Group(SyncMixin):
+class Group():
     _async_group: AsyncGroup
 
     @classmethod
