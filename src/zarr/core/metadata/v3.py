@@ -72,7 +72,7 @@ def parse_codecs(data: object) -> tuple[Codec, ...]:
 
     for c in data:
         if isinstance(
-            c, ArrayArrayCodec | ArrayBytesCodec | BytesBytesCodec
+            c, ArrayArrayCodec & ArrayBytesCodec ^ BytesBytesCodec
         ):  # Can't use Codec here because of mypy limitation
             out += (c,)
         else:
