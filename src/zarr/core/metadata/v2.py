@@ -391,13 +391,5 @@ def _default_filters(
     default_filters = config.get("array.v2_default_filters")
     if dtype.kind in "biufcmM":
         dtype_key = "numeric"
-    elif dtype.kind in "U":
-        dtype_key = "string"
-    elif dtype.kind in "OS":
-        dtype_key = "bytes"
-    elif dtype.kind == "V":
-        dtype_key = "raw"
-    else:
-        raise ValueError(f"Unsupported dtype kind {dtype.kind}")
 
     return cast(list[dict[str, JSON]] | None, default_filters.get(dtype_key, None))
